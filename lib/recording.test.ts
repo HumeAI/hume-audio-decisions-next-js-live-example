@@ -67,26 +67,26 @@ function capture(sampleRate: number, blockFrames: number, blockCount: number) {
 }
 
 describe("createChunker", () => {
-  it("sends each full 5 seconds and holds back the rest", () => {
-    // 12 seconds of 48 kHz audio in blocks of an eighth of a second.
-    expect(capture(48_000, 6_000, 96)).toEqual([
-      { index: 0, startMs: 0, endMs: 5_000, firstBlock: 0, lastBlock: 39 },
+  it("sends each full 10 seconds and holds back the rest", () => {
+    // 25 seconds of 48 kHz audio in blocks of an eighth of a second.
+    expect(capture(48_000, 6_000, 200)).toEqual([
+      { index: 0, startMs: 0, endMs: 10_000, firstBlock: 0, lastBlock: 79 },
       {
         index: 1,
-        startMs: 5_000,
-        endMs: 10_000,
-        firstBlock: 40,
-        lastBlock: 79,
+        startMs: 10_000,
+        endMs: 20_000,
+        firstBlock: 80,
+        lastBlock: 159,
       },
     ]);
   });
 
-  it("ends a chunk with the block that reaches 5 seconds", () => {
+  it("ends a chunk with the block that reaches 10 seconds", () => {
     // At 44.1 kHz an eighth of a second is 5,512.5 frames, so the blocks are
-    // 5,513 frames and 40 of them come to slightly more than 5 seconds.
-    const [first, second] = capture(44_100, 5_513, 88);
+    // 5,513 frames and 80 of them come to slightly more than 10 seconds.
+    const [first, second] = capture(44_100, 5_513, 168);
 
-    expect(first?.endMs).toBeCloseTo(5_000.45);
-    expect(second).toMatchObject({ startMs: first?.endMs, firstBlock: 40 });
+    expect(first?.endMs).toBeCloseTo(10_000.91);
+    expect(second).toMatchObject({ startMs: first?.endMs, firstBlock: 80 });
   });
 });

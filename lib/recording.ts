@@ -3,7 +3,7 @@ import type { Decisions } from "@humeai/audio-decisions";
 import { concatenate } from "./audio";
 import type { NamedQuestion } from "./questions";
 
-export const CHUNK_MS = 5_000;
+export const CHUNK_MS = 10_000;
 
 /**
  * Recording stops on its own after this long, which limits the requests a
